@@ -41,9 +41,9 @@ $angular-to-do-list-theme: mat.define-light-theme((
 //     background-color: #81c784
 //   ));
 // }
-
-.autocomplete-pending .mat-mdc-autocomplete-panel { background-color: #ffb300 !important; }
-.autocomplete-completed .mat-mdc-autocomplete-panel { background-color: #81c784 !important; }
+/* styles.scss */
+.autocomplete-pending.mat-mdc-autocomplete-panel { background-color: #ffb300 !important; }
+.autocomplete-completed.mat-mdc-autocomplete-panel { background-color: #81c784 !important; }
 // // Include theme styles for core and each component used in your app.
 // Alternatively, you can import and @include the theme mixins for each component
 // that you are using.

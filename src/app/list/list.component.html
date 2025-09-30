@@ -156,7 +156,7 @@
               formControlName="title"
               [matAutocomplete]="auto2"
             />
-            <mat-autocomplete #auto2="matAutocomplete" [class]="'autocomplete-pending'">
+            <mat-autocomplete #auto2="matAutocomplete" [class]="'autocomplete-completed'">
               @for (option of filteredOptions2 | async; track option) {
               <mat-option [value]="option" >{{ option }}</mat-option>
               }
