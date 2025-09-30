@@ -1,0 +1,27 @@
+
+// .autocomplete-pending {
+//   @include mat.autocomplete-overrides((
+//     background-color: #ffb300,
+//   ));
+// }
+
+// .autocomplete-completed {
+//   @include mat.autocomplete-overrides((
+//     background-color: #81c784
+//   ));
+// }
+
+
+
+.example-form {
+  min-width: 150px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.example-full-width {
+  width: 100%;
+}
+
+.autocomplete-pending .mat-mdc-autocomplete-panel { background-color: #ffb300 !important; }
+.autocomplete-completed .mat-mdc-autocomplete-panel { background-color: #81c784 !important; }

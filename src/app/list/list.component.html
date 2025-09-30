@@ -1,0 +1,206 @@
+<div class="row justify-content-center">
+  <div class="col-10 col-md-4">
+    <h2 class="text-center">Pending Tasks</h2>
+    <form
+      id="searchPendingTasks"
+      [formGroup]="searchPendingTasksForm"
+      (ngSubmit)="searchPendingTasks()"
+    >
+      <div class="row justify-content-center">
+        <div class="col-9">
+          <!-- <input
+            class="form-control me-2"
+            type="search"
+            placeholder="Search"
+            aria-label="Search"
+            id="pendingSearch"
+            formControlName="title"
+          /> -->
+          <mat-form-field class="example-full-width">
+            <mat-label>Title</mat-label>
+            <input
+              class="second-theme"
+              type="text"
+              placeholder="Title"
+              aria-label="Number"
+              matInput
+              [formControl]="pendingTasksSearchControl"
+              formControlName="title"
+              [matAutocomplete]="auto"
+            />
+            <mat-autocomplete #auto="matAutocomplete" [class]="'autocomplete-pending'">
+              @for (option of filteredOptions | async; track option) {
+              <mat-option [value]="option">{{ option }}</mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+        <div class="col-3">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- <form class="example-form">
+      <mat-form-field class="example-full-width">
+        <mat-label>Title</mat-label>
+        <input
+          type="text"
+          placeholder="Title"
+          aria-label="Number"
+          matInput
+          [formControl]="pendingTasksSearchControl"
+          [matAutocomplete]="auto"
+        />
+        <mat-autocomplete #auto="matAutocomplete">
+          @for (option of filteredOptions | async; track option) {
+          <mat-option [value]="option">{{ option }}</mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+      <div class="col-3">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </div>
+    </form> -->
+
+    <br />
+    <form
+      id="filterPendingTasks"
+      [formGroup]="filterPendingTasksForm"
+      (ngSubmit)="filterPendingTasks()"
+    >
+      <div class="row justify-content-center">
+        <div class="col-9">
+          <select
+            class="form-select form-select-sm"
+            aria-label="Small select example"
+            id="pendingFilterPriority"
+            formControlName="priority"
+          >
+            <option value="0" selected>All</option>
+            <option value="1">High Priority</option>
+            <option value="2">Medium Priority</option>
+            <option value="3">Low Priority</option>
+          </select>
+        </div>
+        <div class="col-3">
+          <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+      </div>
+    </form>
+    <br />
+    <ul class="list-group" id="pendingTasks">
+      @for (task of tasks; track task) { @if
+      (searchPendingTasksForTitle(task.title) && !task.completed && !task.hide)
+      {
+      <app-task [task]="task" [signedInEmail]="signedInEmail"></app-task>
+      }}
+    </ul>
+    <br />
+    <form
+      class="input-group input-group-sm mb-3"
+      id="addTaskForm"
+      [formGroup]="newTaskForm"
+      (ngSubmit)="addTask()"
+    >
+      <span class="input-group-text" id="inputGroup-sizing-sm">Task Title</span>
+      <input
+        type="text"
+        class="form-control"
+        aria-label="Sizing example input"
+        aria-describedby="inputGroup-sizing-sm"
+        id="title"
+        formControlName="title"
+      />
+      <select
+        class="form-select"
+        aria-label="Default select example"
+        id="priority"
+        formControlName="priority"
+      >
+        <option value="" disabled selected>Priority</option>
+        <option value="1">High Priority</option>
+        <option value="2">Medium Priority</option>
+        <option value="3">Low Priority</option>
+      </select>
+      <button class="btn btn-outline-secondary" type="submit">Add</button>
+    </form>
+  </div>
+  <div class="col-10 col-md-4">
+    <h2 class="text-center">Completed Tasks</h2>
+    <form
+      class="search-bar"
+      id="searchPendingTasks"
+      [formGroup]="searchCompletedTasksForm"
+      (ngSubmit)="searchCompletedTasks()"
+    >
+      <div class="row justify-content-center">
+        <div class="col-9">
+          <!-- <input
+            class="form-control me-2"
+            type="search"
+            placeholder="Search"
+            aria-label="Search"
+            id="pendingSearch"
+            formControlName="title"
+          /> -->
+          <mat-form-field class="example-full-width">
+            <mat-label>Title</mat-label>
+            <input
+            class="mat-azure-bg"
+              type="text"
+              placeholder="Title"
+              aria-label="Title"
+              matInput
+              [formControl]="completedTasksSearchControl"
+              formControlName="title"
+              [matAutocomplete]="auto2"
+            />
+            <mat-autocomplete #auto2="matAutocomplete" [class]="'autocomplete-pending'">
+              @for (option of filteredOptions2 | async; track option) {
+              <mat-option [value]="option" >{{ option }}</mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+        <div class="col-3">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </div>
+    </form>
+
+    <br />
+    <form
+      id="filterCompletedTasks"
+      [formGroup]="filterCompletedTasksForm"
+      (ngSubmit)="filterCompletedTasks()"
+    >
+      <div class="row justify-content-center">
+        <div class="col-9">
+          <select
+            class="form-select form-select-sm"
+            aria-label="Small select example"
+            id="completedFilterPriority"
+            formControlName="priority"
+          >
+            <option value="0" selected>All</option>
+            <option value="1">High Priority</option>
+            <option value="2">Medium Priority</option>
+            <option value="3">Low Priority</option>
+          </select>
+        </div>
+        <div class="col-3">
+          <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+      </div>
+    </form>
+    <br />
+    <ul class="list-group" id="completedTasks">
+      @for (task of tasks; track task) { @if
+      (searchCompletedTasksForTitle(task.title) && task.completed && !task.hide)
+      {
+      <app-task [task]="task" [signedInEmail]="signedInEmail"></app-task>
+      }}
+    </ul>
+  </div>
+</div>
