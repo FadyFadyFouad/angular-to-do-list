@@ -36,7 +36,7 @@ export class AuthComponent {
           console.log(responseData);
         });
         this.signedInUser.emit(this.authForm.value.email);
-        this.router.navigate(['list'],{ queryParams: { email: this.authForm.value.email } });        
+        this.router.navigate(['list'],{ queryParams: { email: this.authForm.value.email } });
       }
       else if(this.authForm.valid && !this.isLoginMode){
         this.authService.signUp(this.authForm.value.email, this.authForm.value.password)

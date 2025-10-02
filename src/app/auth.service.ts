@@ -34,7 +34,7 @@ export class AuthService {
   }
 
   signIn(email: string, password: string) {
-    return this.http.post(this.BASE_URL + this.SignIn, {
+    return this.http.post<any>(this.BASE_URL + this.SignIn, {
       email: email,
       password: password,
       returnSecureToken: true,

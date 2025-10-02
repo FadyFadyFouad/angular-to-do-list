@@ -1,29 +1,54 @@
-import { TestBed } from '@angular/core/testing';
-import { AppComponent } from './app.component';
+import { TestBed, ComponentFixture } from '@angular/core/testing';
+import { AppComponent, Task } from './app.component';
+import { DatabaseService } from './database.service';
+import { of, Observable } from 'rxjs';
+import { provideHttpClient } from '@angular/common/http';
 
 describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
+  let fixture: ComponentFixture<AppComponent>;
+  let component: AppComponent;
+  let mockDatabaseService: jasmine.SpyObj<DatabaseService>;
+
+  beforeEach(() => {
+    mockDatabaseService = jasmine.createSpyObj('DatabaseService', ['Tasks']);
+
+    TestBed.configureTestingModule({
       imports: [AppComponent],
-    }).compileComponents();
+      providers: [
+        { provide: DatabaseService, useValue: mockDatabaseService },
+        provideHttpClient(),
+      ],
+    });
+
+    fixture = TestBed.createComponent(AppComponent);
+    component = fixture.componentInstance;
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  it('should create the component', () => {
+    expect(component).toBeTruthy();
   });
 
-  it(`should have the 'angular-to-do-list' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('angular-to-do-list');
+  it('should set signedInEmail from event.toString() in signedInUser', () => {
+    const fakeEvent = {
+      toString: () => 'test@example.com'
+    };
+
+    mockDatabaseService.Tasks.and.returnValue(of([]));
+
+    component.signedInUser(fakeEvent as Event);
+
+    expect(component.signedInEmail).toBe('test@example.com');
   });
 
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-to-do-list');
+  it('should call databaseService.Tasks with signedInEmail after signedInUser', () => {
+    const fakeEvent = {
+      toString: () => 'user@test.com'
+    };
+
+    mockDatabaseService.Tasks.and.returnValue(of([]));
+
+    component.signedInUser(fakeEvent as unknown as Event);
+
+    expect(mockDatabaseService.Tasks).toHaveBeenCalledWith('user@test.com');
   });
 });
